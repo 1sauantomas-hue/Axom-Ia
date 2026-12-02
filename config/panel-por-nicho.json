@@ -1,0 +1,391 @@
+{
+  "_ayuda": "Cada nicho define su panel. Si un nicho de nichos.json no aparece acá, se usa el panel 'default'. Cálculos posibles: contar, sumar, top, unicos. Periodos: hoy, semana, mes, total. Gráficos: barras, linea, area, torta. 'boton_principal' es el texto del botón grande de la agenda en el panel del dueño.",
+  "default": {
+    "titulo": "Panel del negocio",
+    "subtitulo": "Resumen de la actividad del bot de WhatsApp",
+    "boton_principal": "Ver mis turnos",
+    "colores": {
+      "primario": "#1e3a8a",
+      "acento": "#3358c4"
+    },
+    "kpis": [
+      {
+        "titulo": "Registros de hoy",
+        "calculo": "contar",
+        "periodo": "hoy"
+      },
+      {
+        "titulo": "Ventas (30 días)",
+        "calculo": "sumar",
+        "campo": "monto",
+        "periodo": "mes",
+        "formato": "pesos"
+      },
+      {
+        "titulo": "Servicio más pedido",
+        "calculo": "top",
+        "campo": "servicio",
+        "periodo": "mes"
+      },
+      {
+        "titulo": "Clientes (30 días)",
+        "calculo": "unicos",
+        "campo": "telefono",
+        "periodo": "mes"
+      }
+    ],
+    "grafico": {
+      "titulo": "Actividad últimos 7 días",
+      "tipo": "barras",
+      "agrupar": "dia",
+      "dias": 7
+    },
+    "actividad": {
+      "titulo": "Actividad reciente",
+      "cantidad": 8
+    }
+  },
+  "barberia": {
+    "titulo": "Panel de Barbería",
+    "subtitulo": "Turnos, cortes y barberos en tiempo real",
+    "boton_principal": "Ver mis turnos",
+    "colores": {
+      "primario": "#1e3a8a",
+      "acento": "#3358c4"
+    },
+    "kpis": [
+      {
+        "titulo": "Turnos de hoy",
+        "calculo": "contar",
+        "tipo": "turno",
+        "periodo": "hoy"
+      },
+      {
+        "titulo": "Facturación (30 días)",
+        "calculo": "sumar",
+        "campo": "monto",
+        "tipo": "turno",
+        "periodo": "mes",
+        "formato": "pesos"
+      },
+      {
+        "titulo": "Corte más pedido",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": "turno",
+        "periodo": "mes",
+        "unidad": "turnos"
+      },
+      {
+        "titulo": "Barbero top",
+        "calculo": "top",
+        "campo": "profesional",
+        "tipo": "turno",
+        "periodo": "mes",
+        "unidad": "turnos"
+      }
+    ],
+    "grafico": {
+      "titulo": "Turnos por día (últimos 7 días)",
+      "tipo": "barras",
+      "agrupar": "dia",
+      "dias": 7,
+      "tipo_evento": "turno"
+    },
+    "actividad": {
+      "titulo": "Últimos turnos y consultas",
+      "tipos": [
+        "turno",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  },
+  "peluqueria": {
+    "titulo": "Panel de Peluquería",
+    "subtitulo": "Agenda, servicios y estilistas",
+    "boton_principal": "Ver mis turnos",
+    "colores": {
+      "primario": "#1e2f78",
+      "acento": "#4a5fd1"
+    },
+    "kpis": [
+      {
+        "titulo": "Turnos de hoy",
+        "calculo": "contar",
+        "tipo": "turno",
+        "periodo": "hoy"
+      },
+      {
+        "titulo": "Facturación (30 días)",
+        "calculo": "sumar",
+        "campo": "monto",
+        "tipo": "turno",
+        "periodo": "mes",
+        "formato": "pesos"
+      },
+      {
+        "titulo": "Servicio estrella",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": "turno",
+        "periodo": "mes",
+        "unidad": "turnos"
+      },
+      {
+        "titulo": "Estilista más pedida",
+        "calculo": "top",
+        "campo": "profesional",
+        "tipo": "turno",
+        "periodo": "mes",
+        "unidad": "turnos"
+      }
+    ],
+    "grafico": {
+      "titulo": "Servicios más pedidos (30 días)",
+      "tipo": "torta",
+      "agrupar": "servicio",
+      "periodo": "mes",
+      "tipo_evento": "turno"
+    },
+    "actividad": {
+      "titulo": "Últimos turnos",
+      "tipos": [
+        "turno",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  },
+  "gimnasio": {
+    "titulo": "Panel de Gimnasio",
+    "subtitulo": "Socios, membresías y clases",
+    "boton_principal": "Ver mis socios y clases",
+    "colores": {
+      "primario": "#1d3584",
+      "acento": "#3b63d6"
+    },
+    "kpis": [
+      {
+        "titulo": "Membresías activas",
+        "calculo": "contar",
+        "tipo": "membresia",
+        "filtro": {
+          "estado": "activa"
+        },
+        "periodo": "total"
+      },
+      {
+        "titulo": "Nuevos socios (30 días)",
+        "calculo": "contar",
+        "tipo": "membresia",
+        "periodo": "mes"
+      },
+      {
+        "titulo": "Clase más llena",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": "reserva_clase",
+        "periodo": "semana",
+        "unidad": "reservas"
+      },
+      {
+        "titulo": "Reservas de clases hoy",
+        "calculo": "contar",
+        "tipo": "reserva_clase",
+        "periodo": "hoy"
+      }
+    ],
+    "grafico": {
+      "titulo": "Reservas de clases por día",
+      "tipo": "area",
+      "agrupar": "dia",
+      "dias": 14,
+      "tipo_evento": "reserva_clase"
+    },
+    "actividad": {
+      "titulo": "Altas y reservas recientes",
+      "tipos": [
+        "membresia",
+        "reserva_clase",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  },
+  "restaurante": {
+    "titulo": "Panel de Restaurante",
+    "subtitulo": "Pedidos, platos y reservas de mesas",
+    "boton_principal": "Ver mis pedidos",
+    "colores": {
+      "primario": "#1a2f6e",
+      "acento": "#3756c0"
+    },
+    "kpis": [
+      {
+        "titulo": "Pedidos de hoy",
+        "calculo": "contar",
+        "tipo": "pedido",
+        "periodo": "hoy"
+      },
+      {
+        "titulo": "Plato más vendido",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": "pedido",
+        "periodo": "semana",
+        "unidad": "pedidos"
+      },
+      {
+        "titulo": "Mesas reservadas hoy",
+        "calculo": "contar",
+        "tipo": "reserva",
+        "periodo": "hoy"
+      },
+      {
+        "titulo": "Ventas de la semana",
+        "calculo": "sumar",
+        "campo": "monto",
+        "tipo": "pedido",
+        "periodo": "semana",
+        "formato": "pesos"
+      }
+    ],
+    "grafico": {
+      "titulo": "Pedidos por día (últimos 7 días)",
+      "tipo": "linea",
+      "agrupar": "dia",
+      "dias": 7,
+      "tipo_evento": "pedido"
+    },
+    "actividad": {
+      "titulo": "Últimos pedidos y reservas",
+      "tipos": [
+        "pedido",
+        "reserva",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  },
+  "inmobiliaria": {
+    "titulo": "Panel de Inmobiliaria",
+    "subtitulo": "Visitas, propiedades y leads",
+    "boton_principal": "Ver mis visitas",
+    "colores": {
+      "primario": "#172554",
+      "acento": "#2f55c9"
+    },
+    "kpis": [
+      {
+        "titulo": "Visitas agendadas (semana)",
+        "calculo": "contar",
+        "tipo": "visita",
+        "periodo": "semana"
+      },
+      {
+        "titulo": "Propiedades consultadas",
+        "calculo": "unicos",
+        "campo": "servicio",
+        "tipo": [
+          "consulta",
+          "visita",
+          "lead"
+        ],
+        "periodo": "mes"
+      },
+      {
+        "titulo": "Leads nuevos (30 días)",
+        "calculo": "contar",
+        "tipo": "lead",
+        "periodo": "mes"
+      },
+      {
+        "titulo": "Propiedad más consultada",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": [
+          "consulta",
+          "visita",
+          "lead"
+        ],
+        "periodo": "mes",
+        "unidad": "consultas"
+      }
+    ],
+    "grafico": {
+      "titulo": "Consultas por propiedad (30 días)",
+      "tipo": "barras",
+      "agrupar": "servicio",
+      "periodo": "mes",
+      "tipo_evento": [
+        "consulta",
+        "visita",
+        "lead"
+      ]
+    },
+    "actividad": {
+      "titulo": "Leads y visitas recientes",
+      "tipos": [
+        "lead",
+        "visita",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  },
+  "estetica": {
+    "titulo": "Panel de Estética",
+    "subtitulo": "Turnos, tratamientos y clientas",
+    "boton_principal": "Ver mis turnos",
+    "colores": {
+      "primario": "#1f2a6b",
+      "acento": "#4b5bd0"
+    },
+    "kpis": [
+      {
+        "titulo": "Turnos de la semana",
+        "calculo": "contar",
+        "tipo": "turno",
+        "periodo": "semana"
+      },
+      {
+        "titulo": "Tratamiento más pedido",
+        "calculo": "top",
+        "campo": "servicio",
+        "tipo": "turno",
+        "periodo": "mes",
+        "unidad": "turnos"
+      },
+      {
+        "titulo": "Clientas (30 días)",
+        "calculo": "unicos",
+        "campo": "telefono",
+        "periodo": "mes"
+      },
+      {
+        "titulo": "Facturación (30 días)",
+        "calculo": "sumar",
+        "campo": "monto",
+        "tipo": "turno",
+        "periodo": "mes",
+        "formato": "pesos"
+      }
+    ],
+    "grafico": {
+      "titulo": "Turnos por día (últimos 14 días)",
+      "tipo": "barras",
+      "agrupar": "dia",
+      "dias": 14,
+      "tipo_evento": "turno"
+    },
+    "actividad": {
+      "titulo": "Últimos turnos",
+      "tipos": [
+        "turno",
+        "consulta"
+      ],
+      "cantidad": 8
+    }
+  }
+}

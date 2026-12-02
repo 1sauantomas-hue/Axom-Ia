@@ -1,0 +1,400 @@
+{
+  "barberia": {
+    "nombre": "Barbería",
+    "emoji": "💈",
+    "saludo": "¡Buenas! 💈 ¿Cómo va? ¿Querés sacar turno o te paso los precios?",
+    "horarios": "Lunes a sábados de 10 a 20 hs",
+    "horario_base": [
+      {
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "desde": "10:00",
+        "hasta": "20:00"
+      }
+    ],
+    "info": "Pagos: efectivo, transferencia y Mercado Pago. Si llegás más de 15 min tarde, se puede perder el turno.",
+    "registros": [
+      "turno",
+      "consulta"
+    ],
+    "profesionales": [
+      "Lucas",
+      "Matías",
+      "Nico"
+    ],
+    "servicios": [
+      {
+        "nombre": "Corte",
+        "precio": 12000
+      },
+      {
+        "nombre": "Barba",
+        "precio": 7000
+      },
+      {
+        "nombre": "Corte + Barba",
+        "precio": 16000
+      },
+      {
+        "nombre": "Corte infantil",
+        "precio": 10000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Qué servicio querés hacerte?",
+      "¿Qué día y horario te queda mejor?",
+      "¿Tenés preferencia de barbero?",
+      "¿A nombre de quién agendo el turno?"
+    ],
+    "mensajes_venta": [
+      "Esta semana el corte + barba tiene 10% OFF pagando en efectivo 💈",
+      "Traé a un amigo y los dos tienen $2.000 de descuento.",
+      "¿Querés que te reserve el mismo horario todas las semanas?"
+    ]
+  },
+  "peluqueria": {
+    "nombre": "Peluquería",
+    "emoji": "✂️",
+    "saludo": "¡Hola! ✨ ¿Cómo estás? ¿Te reservo un turno o querés saber precios?",
+    "horarios": "Martes a sábados de 9 a 19 hs",
+    "horario_base": [
+      {
+        "dias": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "desde": "09:00",
+        "hasta": "19:00"
+      }
+    ],
+    "info": "Pagos: efectivo, transferencia y Mercado Pago. El color incluye lavado y secado.",
+    "registros": [
+      "turno",
+      "consulta"
+    ],
+    "profesionales": [
+      "Caro",
+      "Flor",
+      "Juli"
+    ],
+    "servicios": [
+      {
+        "nombre": "Corte y brushing",
+        "precio": 18000
+      },
+      {
+        "nombre": "Color completo",
+        "precio": 35000
+      },
+      {
+        "nombre": "Mechas / balayage",
+        "precio": 55000
+      },
+      {
+        "nombre": "Alisado",
+        "precio": 60000
+      },
+      {
+        "nombre": "Peinado para evento",
+        "precio": 25000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Qué servicio te querés hacer?",
+      "¿Qué día y horario preferís?",
+      "¿Tenés preferencia de estilista?",
+      "¿Me pasás tu nombre para agendarte?"
+    ],
+    "mensajes_venta": [
+      "Si hacés color + corte en el mismo turno te regalamos la hidratación 💆‍♀️",
+      "Tenemos turnos libres esta semana por la mañana con 15% OFF.",
+      "¿Querés que te avisemos cuando te toque retocar el color?"
+    ]
+  },
+  "gimnasio": {
+    "nombre": "Gimnasio",
+    "emoji": "🏋️",
+    "saludo": "¡Hola! 💪 ¿Cómo va? ¿Te paso los planes o querés reservar una clase?",
+    "horarios": "Lunes a viernes de 7 a 23 hs, sábados de 9 a 18 hs",
+    "horario_base": [
+      {
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "desde": "07:00",
+        "hasta": "23:00"
+      },
+      {
+        "dias": [
+          6
+        ],
+        "desde": "09:00",
+        "hasta": "18:00"
+      }
+    ],
+    "info": "Pagos: efectivo, transferencia y débito. La matrícula se paga una sola vez. Primera clase de prueba gratis.",
+    "registros": [
+      "membresia",
+      "reserva_clase",
+      "consulta"
+    ],
+    "profesionales": [
+      "Profe Sofi",
+      "Profe Martín",
+      "Profe Lu"
+    ],
+    "servicios": [
+      {
+        "nombre": "Pase mensual",
+        "precio": 35000
+      },
+      {
+        "nombre": "Pase diario",
+        "precio": 5000
+      },
+      {
+        "nombre": "Clase de funcional",
+        "precio": 6000
+      },
+      {
+        "nombre": "Clase de spinning",
+        "precio": 6000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Te interesa un plan mensual o una clase suelta?",
+      "¿Qué clase y qué día querés reservar?",
+      "¿Es tu primera vez en el gimnasio?",
+      "¿A nombre de quién hago la reserva?"
+    ],
+    "mensajes_venta": [
+      "Tu primera clase de prueba es GRATIS 🎉",
+      "Pagando 3 meses juntos tenés 20% OFF en el pase libre.",
+      "Si venís con un amigo, la matrícula es gratis para los dos."
+    ]
+  },
+  "restaurante": {
+    "nombre": "Restaurante",
+    "emoji": "🍽️",
+    "saludo": "¡Hola! 🍽️ ¿Cómo andás? ¿Querés hacer un pedido o reservar mesa?",
+    "horarios": "Todos los días de 12 a 16 y de 20 a 00 hs",
+    "horario_base": [
+      {
+        "dias": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "desde": "12:00",
+        "hasta": "16:00"
+      },
+      {
+        "dias": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "desde": "20:00",
+        "hasta": "00:00"
+      }
+    ],
+    "info": "Pagos: efectivo, transferencia y Mercado Pago. Delivery en un radio de 3 km. Las reservas se mantienen 15 minutos.",
+    "registros": [
+      "pedido",
+      "reserva",
+      "consulta"
+    ],
+    "profesionales": [
+      "Salón",
+      "Delivery",
+      "Take away"
+    ],
+    "servicios": [
+      {
+        "nombre": "Milanesa napolitana con papas",
+        "precio": 15500
+      },
+      {
+        "nombre": "Hamburguesa completa",
+        "precio": 13000
+      },
+      {
+        "nombre": "Pizza muzzarella",
+        "precio": 12000
+      },
+      {
+        "nombre": "Ravioles con salsa",
+        "precio": 14000
+      },
+      {
+        "nombre": "Ensalada César",
+        "precio": 11000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Es para delivery, para retirar o para comer en el salón?",
+      "¿Qué te gustaría pedir?",
+      "Si es reserva: ¿para cuántas personas, qué día y a qué hora?",
+      "¿A nombre de quién y a qué dirección (si es delivery)?"
+    ],
+    "mensajes_venta": [
+      "Hoy la hamburguesa completa viene con bebida de regalo 🍔🥤",
+      "Los martes 2x1 en pizzas para retirar.",
+      "¿Le sumamos un postre? El flan casero sale $4.000."
+    ]
+  },
+  "inmobiliaria": {
+    "nombre": "Inmobiliaria",
+    "emoji": "🏠",
+    "saludo": "¡Hola! 🏠 ¿Cómo estás? ¿Estás buscando para comprar o alquilar?",
+    "horarios": "Lunes a viernes de 9 a 18 hs, sábados de 10 a 13 hs",
+    "horario_base": [
+      {
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "desde": "09:00",
+        "hasta": "18:00"
+      },
+      {
+        "dias": [
+          6
+        ],
+        "desde": "10:00",
+        "hasta": "13:00"
+      }
+    ],
+    "info": "Las visitas se hacen con un agente. Para alquilar se pide garantía o seguro de caución.",
+    "registros": [
+      "visita",
+      "lead",
+      "consulta"
+    ],
+    "profesionales": [
+      "Agente Laura",
+      "Agente Diego",
+      "Agente Paula"
+    ],
+    "servicios": [
+      {
+        "nombre": "Depto 2 amb. Palermo (alquiler)",
+        "precio": 650000
+      },
+      {
+        "nombre": "Depto 3 amb. Caballito (venta)",
+        "precio": 145000000
+      },
+      {
+        "nombre": "Casa 4 amb. Ituzaingó (venta)",
+        "precio": 190000000
+      },
+      {
+        "nombre": "Monoambiente Centro (alquiler)",
+        "precio": 420000
+      },
+      {
+        "nombre": "PH 3 amb. Villa Urquiza (venta)",
+        "precio": 120000000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Qué propiedad te interesa (o qué estás buscando)?",
+      "¿Es para compra o alquiler?",
+      "¿Qué día y horario podrías visitarla?",
+      "¿Me pasás tu nombre completo?"
+    ],
+    "mensajes_venta": [
+      "Esta propiedad tiene varias consultas esta semana, te recomiendo visitarla pronto 🔑",
+      "Si querés, te mando propiedades parecidas en la misma zona.",
+      "Tasamos tu propiedad sin cargo si estás pensando en vender."
+    ]
+  },
+  "estetica": {
+    "nombre": "Centro de Estética",
+    "emoji": "💆",
+    "saludo": "¡Hola! 🌸 ¿Cómo estás? ¿Te reservo un turno o querés info de algún tratamiento?",
+    "horarios": "Lunes a sábados de 10 a 20 hs",
+    "horario_base": [
+      {
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "desde": "10:00",
+        "hasta": "20:00"
+      }
+    ],
+    "info": "Pagos: efectivo, transferencia y Mercado Pago. Cancelaciones con 24 hs de anticipación.",
+    "registros": [
+      "turno",
+      "consulta"
+    ],
+    "profesionales": [
+      "Vale",
+      "Meli",
+      "Agus"
+    ],
+    "servicios": [
+      {
+        "nombre": "Limpieza facial profunda",
+        "precio": 22000
+      },
+      {
+        "nombre": "Depilación láser (zona)",
+        "precio": 18000
+      },
+      {
+        "nombre": "Masaje descontracturante",
+        "precio": 20000
+      },
+      {
+        "nombre": "Lifting de pestañas",
+        "precio": 16000
+      },
+      {
+        "nombre": "Manicura semipermanente",
+        "precio": 12000
+      }
+    ],
+    "preguntas_para_agendar": [
+      "¿Qué tratamiento te interesa?",
+      "¿Qué día y horario te queda cómodo?",
+      "¿Es tu primera vez con nosotras?",
+      "¿Me decís tu nombre para la reserva?"
+    ],
+    "mensajes_venta": [
+      "Pack 3 sesiones de limpieza facial con 20% OFF ✨",
+      "Primera sesión de láser con 30% de descuento.",
+      "¿Querés sumar un lifting de pestañas en el mismo turno? Te hacemos precio."
+    ]
+  }
+}
