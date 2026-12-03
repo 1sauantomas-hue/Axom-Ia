@@ -1,102 +1,117 @@
 "use client";
-// La oficina de AXOM IA: maqueta 3D + el equipo. Lo que dicen las pantallas es real.
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
+// Penthouse AXOM IA en Miami: la oficina de tus agentes de IA.
+// Todo lo que muestra (cristales, barras, pantallas, frases) sale del estado REAL del sistema.
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Logo from "@/components/Logo";
+import "./oficina.css";
 import { Cargando } from "@/components/ui";
 import { useSesion } from "@/components/useSesion";
 import { apiFetch } from "@/lib/supabase";
 
-const Oficina3D = dynamic(() => import("@/components/Oficina3D"), { ssr: false, loading: () => <div className="h-full flex items-center justify-center text-neutral-500">Armando la oficina…</div> });
+const AGENTES = [
+  ["valen", "GERENTA VALEN", "AGENTE IA · SUPERVISORA", "#c9a46a"],
+  ["bruno", "BRUNO", "AGENTE IA · SECRETARÍA", "#8aa4c8"],
+  ["franco", "FRANCO", "AGENTE IA · FINANZAS", "#b9b3a6"],
+  ["agus", "AGUS", "AGENTE IA · MARKETING 1", "#e3c08d"],
+  ["mili", "MILI", "AGENTE IA · MARKETING 2", "#c49b86"],
+  ["tomi", "TOMI", "AGENTE IA · TÉCNICO", "#a9b8a3"],
+  ["nico", "NICO", "AGENTE IA · TÉCNICO", "#b7a2c4"],
+];
+const COLOR = { ok: "#34d058", aviso: "#facc15", error: "#ef4444" };
+const BARRA = { ok: "linear-gradient(90deg,#1f9d55,#4ade80)", aviso: "linear-gradient(90deg,#a16207,#facc15)", error: "linear-gradient(90deg,#991b1b,#ef4444)" };
 
-// Qué hace cada uno DE VERDAD hoy dentro de AXOM
-const TAREAS = {
-  jefe: ["Ves todo desde Administración: clientes, ajustes y estado.", "activo"],
-  valen: ["Resumen del día con los números de todos los clientes.", "proximo"],
-  bruno: ["El bot toma turnos solo y los anota en “Ver mis turnos” de cada cliente.", "activo"],
-  franco: ["Calcula las ventas de cada cliente con sus precios reales (“Ver mis ventas”).", "activo"],
-  agus: ["Responder DMs y comentarios de Instagram con la misma IA del bot.", "proximo"],
-  mili: ["Publicar y medir contenido de Instagram (vistas, likes, guardados).", "proximo"],
-  tomi: ["Revisa el sistema real: bot de WhatsApp, panel, base de datos e IA.", "activo"],
-  nico: ["Copias de seguridad automáticas y aviso si algo falla.", "proximo"],
-};
-
-function resumir(r) {
-  const c = Object.fromEntries((r?.checks || []).map((x) => [x.id, x.estado]));
-  const ok = (...ids) => ids.length > 0 && ids.every((id) => c[id] === "ok");
-  const lineas = [
-    ["BOT WHATSAPP", ok("wa_token", "webhook")],
-    ["CRM / PANEL", ok("tablas", "admin") && c.clientes !== "falta" && Boolean(c.clientes)],
-    ["BASE DE DATOS", ok("base", "tablas")],
-    ["IA (GROQ)", ok("groq")],
-  ];
-  const pendientes = lineas.filter(([, v]) => !v).length;
-  return { lineas, pendientes, todoOk: pendientes === 0 };
+function horaArgentina() {
+  return new Date().toLocaleTimeString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
 export default function Oficina() {
-  const { cargando, perfil } = useSesion({ requerido: "admin" });
-  const [estado, setEstado] = useState(null);
-  const [equipo, setEquipo] = useState([]);
+  const { cargando } = useSesion({ requerido: "admin" });
+  const fondo = useRef(null), escena = useRef(null), motor = useRef(null);
+  const [datos, setDatos] = useState(null);
+  const [sel, setSel] = useState(null);
+  const [vel, setVel] = useState(1);
+  const [hora, setHora] = useState("");
 
+  // Armar la escena 3D
   useEffect(() => {
-    import("@/components/Oficina3D").then((m) => setEquipo(m.EQUIPO));
     if (cargando) return;
-    const revisar = () => apiFetch("/api/instalar").then((r) => setEstado(resumir(r)));
-    revisar();
-    const t = setInterval(revisar, 60000); // cada minuto
-    return () => clearInterval(t);
+    let cancelado = false;
+    import("@/lib/penthouse").then(({ construirPenthouse }) => {
+      if (cancelado || !escena.current) return;
+      motor.current = construirPenthouse(escena.current, fondo.current);
+    });
+    return () => { cancelado = true; motor.current?.destruir(); motor.current = null; };
   }, [cargando]);
 
-  if (cargando || !perfil) return <Cargando />;
+  // Datos reales, cada minuto
+  useEffect(() => {
+    if (cargando) return;
+    const cargar = () => apiFetch("/api/oficina").then((r) => { if (r.ok) setDatos(r); });
+    cargar();
+    const t = setInterval(cargar, 60000);
+    setHora(horaArgentina());
+    const h = setInterval(() => setHora(horaArgentina()), 15000);
+    return () => { clearInterval(t); clearInterval(h); };
+  }, [cargando]);
+
+  useEffect(() => {
+    if (!datos) return;
+    const aplicar = () => motor.current ? motor.current.setEstado({ agentes: datos.estados, control: datos.control }) : setTimeout(aplicar, 300);
+    aplicar();
+  }, [datos]);
+
+  if (cargando) return <Cargando />;
+
+  const elegir = (id) => { setSel(id); motor.current?.elegir(id); };
+  const verTodo = () => { setSel(null); motor.current?.verTodo(); };
+  const ficha = sel && datos?.agentes?.[sel];
+  const agente = AGENTES.find((a) => a[0] === sel);
+  const sistemaOk = datos?.control?.todoOk;
 
   return (
-    <div className="min-h-screen bg-black">
-      <header className="border-b border-borde">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3"><Logo chico /><span className="hidden sm:inline text-sm text-neutral-500 border-l border-borde pl-3">Oficina</span></div>
-          <Link href="/admin" className="rounded-xl border border-borde text-neutral-300 text-base px-4 py-2.5">Volver a administración</Link>
+    <div className="ph-raiz">
+      <canvas ref={fondo} className="ph-fondo" />
+      <div ref={escena} className="ph-escena" />
+
+      <div className="ph-arriba">
+        <div className="ph-marca ph-panel">
+          <b>AXOM IA</b><span className="sub">Penthouse · Miami Beach</span><span className="ph-reloj">{hora}</span>
+          {[1, 2, 3].map((v) => (
+            <button key={v} className={`ph-vel ${vel === v ? "on" : ""}`} onClick={() => { setVel(v); motor.current?.setVelocidad(v); }}>{"▶".repeat(v)}</button>
+          ))}
         </div>
-      </header>
+        <div className="ph-ind ph-panel">
+          <span className="ph-chip oro">Gasto del mes: $0</span>
+          {datos && (
+            <Link href="/admin?seccion=estado" className={`ph-chip ${sistemaOk ? "ok" : "aviso"}`}>
+              ● {sistemaOk ? "Sistema: todo en verde" : `Sistema: ${datos.control.pendientes} pendiente${datos.control.pendientes > 1 ? "s" : ""}`}
+            </Link>
+          )}
+          <Link href="/admin" className="ph-chip btn">Salir</Link>
+        </div>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6">
-        <section className="rounded-2xl border border-borde overflow-hidden h-[48vh] min-h-[360px] sm:h-[62vh] xl:h-[78vh] relative">
-          <Oficina3D estado={estado} />
-          <div className="absolute bottom-3 left-3 text-xs text-neutral-500 bg-black/70 rounded-lg px-3 py-1.5">Girá con el dedo o el mouse · pellizcá para acercar</div>
-        </section>
+      {ficha && agente && (
+        <div className="ph-ficha ph-panel">
+          <button className="ph-cerrar" onClick={verTodo} aria-label="Cerrar">×</button>
+          <h3>{agente[1]}</h3>
+          <div className="rol">{agente[2]} · <span style={{ color: COLOR[ficha.estado] }}>● {ficha.texto}</span></div>
+          {ficha.barras.map(([n, v]) => (
+            <div key={n} className="ph-barra">{n}<div><span style={{ width: `${v}%`, background: BARRA[v >= 70 ? "ok" : v >= 35 ? "aviso" : "error"] }} /></div>{v}%</div>
+          ))}
+          <div className="ph-frase">“{ficha.frase}”</div>
+        </div>
+      )}
 
-        <aside className="space-y-4">
-          <div className={`rounded-2xl border p-4 ${!estado ? "border-borde" : estado.todoOk ? "border-emerald-900 bg-emerald-950/20" : "border-amber-900 bg-amber-950/20"}`}>
-            <div className="text-sm text-neutral-400">Pantalla de Tomi y Nico</div>
-            <div className={`text-xl font-semibold mt-1 ${!estado ? "text-neutral-300" : estado.todoOk ? "text-emerald-300" : "text-amber-300"}`}>
-              {!estado ? "Revisando…" : estado.todoOk ? "Control del sistema: todo en verde" : `Control del sistema: ${estado.pendientes} pendiente${estado.pendientes > 1 ? "s" : ""}`}
+      <div className="ph-abajo">
+        <div className="ph-agentes ph-panel">
+          {AGENTES.map(([id, nombre, , c]) => (
+            <div key={id} className={`ph-ag ${sel === id ? "sel" : ""}`} onClick={() => elegir(id)} style={{ "--c": COLOR[datos?.estados?.[id] || "ok"] }}>
+              <i style={{ background: c }}>{nombre.split(" ").pop().slice(0, 2)}</i>{nombre.split(" ").pop()}
             </div>
-            {estado && !estado.todoOk && (
-              <Link href="/admin?seccion=estado" className="inline-block mt-3 rounded-lg bg-marino-700 hover:bg-marino-600 text-white text-sm px-3 py-2">Ver qué falta</Link>
-            )}
-          </div>
-
-          <div className="rounded-2xl border border-borde bg-superficie divide-y divide-borde">
-            {equipo.map((p) => {
-              const [texto, est] = TAREAS[p.id];
-              return (
-                <div key={p.id} className="p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-base font-semibold text-white">{p.nombre}</span>
-                      <span className="text-sm text-neutral-500"> · {p.rol}</span>
-                    </div>
-                    <span className={`shrink-0 text-xs rounded-md border px-2 py-0.5 ${est === "activo" ? "border-emerald-900 text-emerald-300" : "border-borde text-neutral-400"}`}>
-                      {est === "activo" ? "Activo" : "Próximamente"}
-                    </span>
-                  </div>
-                  <p className="text-sm text-neutral-400 mt-1">{texto}</p>
-                </div>
-              );
-            })}
-          </div>
-        </aside>
+          ))}
+        </div>
+        <div className="ph-vertodo ph-panel" onClick={verTodo}>Ver todo</div>
       </div>
     </div>
   );
