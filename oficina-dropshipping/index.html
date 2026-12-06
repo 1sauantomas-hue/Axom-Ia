@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Patitas Felices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina chica y prolija, se lee de un vistazo, cero adorno.
+   IDEA: plano de arquitecto visto desde arriba: piso, escritorios, sillas y pantallas encendidas.
+   PICTURE: el plano mismo: 6 puestos con monitor vivo, lámpara que se prende y cartel de qué hacen.
+   COLOUR and TYPE: piso blanco, tinta negra, rojo señal para lo urgente, verde solo para "plata entró". Archivo.
+   LAYOUT: barra de números arriba, plano al centro (fondo arriba, jefe abajo), panel del agente al costado. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0e0e0e);--floor:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#d8d6cf,#2c2c2c);--desk:light-dark(#e9e4d8,#2a2722);--red:#e4002b;--ok:#13804a;--scr:#0c1a14;--glow:#ffd75e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1{font:800 clamp(22px,3vw,34px)/1.05 Archivo;font-stretch:112%;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:14px max(2vw,12px) 10px;border-bottom:3px solid var(--ink)}
+.sub{color:var(--mut);font-size:13px}
+.kpis{display:flex;flex-wrap:wrap;gap:6px 22px}
+.k b{display:block;font:800 22px/1 Archivo;font-variant-numeric:tabular-nums;white-space:nowrap}.k span{font-size:12px;color:var(--mut)}
+.k.cero b{color:var(--ok)}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:15px}
+.btn{min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--floor);color:var(--ink);border-radius:6px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.sim{background:var(--red);color:#fff;font-size:12px;padding:3px 8px;border-radius:4px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;min-height:calc(100vh - 90px)}
+.plan{position:relative;background:var(--floor);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;padding:18px clamp(10px,2vw,28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:". d d ." "s m l v" ". j j .";gap:16px 18px;align-content:center;border-right:3px solid var(--ink)}
+.wall{position:absolute;inset:8px;border:6px solid var(--ink);pointer-events:none;border-radius:2px}
+.door{position:absolute;bottom:2px;left:50%;width:90px;margin-left:-45px;height:10px;background:var(--floor)}
+.desk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:inherit;cursor:pointer;padding:4px;border-radius:10px;text-align:center}
+.desk:focus-visible{outline:3px solid var(--red)}
+.desk.sel .tbl{box-shadow:0 0 0 3px var(--red)}
+.tbl{position:relative;width:100%;max-width:230px;aspect-ratio:2.5/1;background:var(--desk);border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;padding:8px;box-shadow:0 6px 0 -2px var(--line)}
+.lamp{position:absolute;top:-10px;right:-10px;width:20px;height:20px;border-radius:50%;background:#777;border:2px solid var(--ink);transition:.4s}
+.desk.work .lamp{background:var(--glow);box-shadow:0 0 0 8px #ffd75e44,0 0 30px 10px #ffd75e88}
+.mon{width:100%;height:100%;background:var(--scr);border:3px solid #222;border-radius:4px;color:#b8f5cf;font:11px/1.25 ui-monospace,Menlo,monospace;text-align:left;padding:4px 6px;overflow:hidden}
+.mon .h{color:#fff;font-weight:700}.mon .r{color:#ff8a9a}.mon .g{color:#5cf58f}
+.chair{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);display:grid;place-items:center;font-weight:800;margin-top:-2px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.name{font-weight:800;font-size:14px;line-height:1.1}.role{font-size:12px;color:var(--mut)}
+.bub{min-height:36px;max-width:230px;font-size:12.5px;line-height:1.3;background:var(--ink);color:var(--bg);padding:5px 8px;border-radius:8px;position:relative}
+.bub::before{content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.desk:not(.work) .bub{background:var(--line);color:var(--mut)}.desk:not(.work) .bub::before{border-bottom-color:var(--line)}
+.side{padding:16px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 90px);overflow:auto}
+.side h2{font:800 20px/1.1 Archivo;margin:0}
+.side h3{font-size:14px;margin:6px 0 4px}
+.rules{margin:0;padding-left:18px;font-size:13.5px}
+.log{list-style:none;margin:0;padding:0;font-size:13px}
+.log li{padding:5px 0;border-top:1px solid var(--line)}.log time{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 3px;border-top:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alert{border:2px solid var(--red);padding:8px 10px;border-radius:6px;font-size:13.5px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}.chk input{width:20px;height:20px;flex:none;margin-top:1px}
+.form{display:grid;gap:6px}.form input,.form select{min-height:40px;padding:6px 8px;border:2px solid var(--line);border-radius:6px;background:var(--floor);color:var(--ink);font-size:16px}
+.ticker{grid-column:1/-1;border-top:3px solid var(--ink);padding:8px max(2vw,12px);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:980px){main{grid-template-columns:1fr}.plan{border-right:0}.side{max-height:none;border-top:3px solid var(--ink)}}
+@media(max-width:640px){.plan{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"d d" "s m" "l v" "j j";padding:20px 14px}.mon{font-size:10px}.k b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Oficina · Patitas Felices</h1><div class="sub">Dropshipping de accesorios para mascotas · <span id="clock">Día 1 · 08:00</span> · <span class="sim">SIMULACIÓN DE PRÁCTICA</span></div></div>
+  <div class="kpis">
+    <div class="k"><b id="kV">$0</b><span>Vendí (cobrado)</span></div>
+    <div class="k"><b id="kP">$0</b><span>Le pagué al proveedor</span></div>
+    <div class="k"><b id="kC">$0</b><span>Comisiones de cobro</span></div>
+    <div class="k"><b id="kG">$0</b><span>Gané</span></div>
+    <div class="k cero"><b>$0</b><span>Gasté de mi bolsillo</span></div>
+  </div>
+  <div class="ctl"><button class="btn" id="pause">Pausar</button><button class="btn" data-sp="1">x1</button><button class="btn" data-sp="4">x4</button></div>
+</header>
+<main>
+  <section class="plan" id="plan" aria-label="Plano de la oficina"><div class="wall"></div><div class="door"></div></section>
+  <aside class="side" id="side"></aside>
+  <div class="ticker" id="ticker">Arrancando la oficina…</div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ars=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const R=Math.random, pick=a=>a[Math.floor(R()*a.length)];
+const COMISION=0.10; // Mercado Pago + plataforma, estimado. Sale de la venta, no de tu bolsillo.
+
+// Productos: precio de venta y costo puesto en Argentina (producto + envío + impuestos) en pesos, estimado con dólar a $1.500.
+const PRODUCTOS=[
+ {id:'cep',n:'Cepillo autolimpiante',p:17999,c:6750,w:.5},
+ {id:'rod',n:'Rodillo quita pelos',p:14999,c:5250,w:.4},
+ {id:'bot',n:'Botella bebedero paseo',p:19999,c:7500,w:.08}];
+const RESERVA=[
+ {id:'lim',n:'Lima de uñas eléctrica',p:18999,c:6900,w:.3},
+ {id:'com',n:'Comedero lento antiestrés',p:15999,c:5600,w:.3},
+ {id:'jug',n:'Pelota dispensadora de premios',p:13999,c:4800,w:.3}];
+const AG={
+ sofia:{n:'SOFÍA',r:'Atención',a:'s',col:'#c2185b',rules:['Contesta WhatsApp e Instagram (respuestas guardadas, gratis).','Manda el número de seguimiento apenas el proveedor despacha.','Carrito abandonado: a las 2 h manda mensaje con 10% OFF (código VUELVE10).']},
+ martin:{n:'MARTÍN',r:'Ventas',a:'m',col:'#1565c0',rules:['Cuida la tienda Shopify: precios, fotos, textos.','Si un producto no vende en 7 días, lo cambia por uno de la lista de reserva.','Nunca baja el precio por debajo de 40% de ganancia.']},
+ lucas:{n:'LUCAS',r:'Proveedores',a:'l',col:'#2e7d32',rules:['Sin stock: no compra nada por adelantado.','Solo le paga al proveedor DESPUÉS de que DIEGO confirma que entró la plata del cliente.','Paga con la plata de ese mismo cliente. Si no hay plata, no paga.']},
+ valen:{n:'VALEN',r:'Marketing gratis',a:'v',col:'#e65100',rules:['1 TikTok + 1 Reel por día, filmados con el celular.','Solo tendencias y sonidos en tendencia. $0 en publicidad.','Cada video termina con "link en la bio".']},
+ diego:{n:'DIEGO',r:'Finanzas',a:'d',col:'#4527a0',rules:['Confirma que cada pago se acreditó antes de avisarle a LUCAS.','Lleva la cuenta: vendí, pagué al proveedor, comisiones, gané.','Gastos de tu bolsillo: siempre $0.']},
+ jefe:{n:'VOS · JEFE',r:'Mirás a todos',a:'j',col:'#111',rules:[]}};
+const area={sofia:'s',martin:'m',lucas:'l',valen:'v',diego:'d',jefe:'j'};
+
+const S={t:8,day:1,speed:1,paused:false,caja:0,ventas:0,prov:0,com:0,aud:1500,orders:[],carts:[],videos:[],log:[],seq:1000,
+ prods:PRODUCTOS.map(p=>({...p,desde:1,ult:null})),res:RESERVA.slice(),busy:{},msg:{},sel:'jefe'};
+const NOM=['Caro','Juli','Mati','Agus','Flor','Nico','Lu','Santi','Cami','Fede','Meli','Tomi','Rocío','Bauti','Sol'];
+const TREND=['"POV: tu perro ve el cepillo"','antes/después del sillón','"cosas que mi gato necesitaba"','transición con sonido viral','"probé el producto que vi en TikTok"','reacción del perro al premio'];
+const hh=()=>`Día ${S.day} · ${String(S.t).padStart(2,'0')}:00`;
+
+function say(a,txt){S.msg[a]=txt;S.busy[a]=2;S.log.unshift({a,t:hh(),txt});S.log.length=Math.min(S.log.length,300);$('#ticker').textContent=`${AG[a].n}: ${txt}`;}
+
+// --- El motor: cada vuelta es 1 hora de la oficina ---
+function hora(){
+ S.t++; if(S.t===24){S.t=0;S.day++;nuevoDia();}
+ for(const k in S.busy) if(S.busy[k]>0) S.busy[k]--;
+ // VALEN: 1 TikTok a las 11 y 1 Reel a las 19
+ if(S.t===11||S.t===19){const red=S.t===11?'TikTok':'Reel';const tr=pick(TREND);const p=pick(S.prods);const vistas=Math.round(400+R()**2.2*25000);
+  S.videos.unshift({d:S.day,red,tr,p:p.n,v:vistas});S.aud+=vistas;say('valen',`está subiendo un ${red} gratis: ${tr} con el ${p.n.toLowerCase()} (${vistas.toLocaleString('es-AR')} vistas)`);}
+ else if(S.t===9||S.t===16) say('valen',`está filmando con el celular para el próximo video (tendencia: ${pick(TREND)})`);
+ // Visitas de la tienda según el público que trae el contenido
+ const activo=S.t>=8&&S.t<=23; const p0=activo?Math.min(.3,.015+S.aud/150000):.01;
+ if(R()<p0){const p=elegirProd();const nom=pick(NOM);
+  if(R()<.62){const o={id:++S.seq,cli:nom,p:p.id,pn:p.n,tot:p.p,cost:p.c,st:'esperando pago',h:hh(),real:false};S.orders.unshift(o);say('martin',`registró la compra #${o.id}: ${nom} pagó ${ars(o.tot)} por el ${p.n.toLowerCase()} en Shopify`);}
+  else{S.carts.push({cli:nom,p,h:0,done:false});say('martin',`detectó un carrito abandonado de ${nom} (${p.n.toLowerCase()})`);}}
+ // SOFÍA: carritos abandonados a las 2 h, con 10% OFF
+ for(const c of S.carts){if(c.done)continue;c.h++;if(c.h===2){say('sofia',`le mandó a ${c.cli} un WhatsApp gratis con 10% OFF (VUELVE10) por su carrito`);}
+  if(c.h===5){c.done=true;if(R()<.3){const tot=Math.round(c.p.p*.9);const o={id:++S.seq,cli:c.cli,p:c.p.id,pn:c.p.n,tot,cost:c.p.c,st:'esperando pago',h:hh(),real:false};S.orders.unshift(o);say('sofia',`recuperó el carrito de ${c.cli}: compró con 10% OFF (${ars(tot)})`);}}}
+ S.carts=S.carts.filter(c=>!c.done);
+ // Cadena de pedidos: DIEGO confirma -> LUCAS paga con esa plata -> proveedor envía -> SOFÍA manda tracking
+ for(const o of S.orders){ if(o.real) continue; avanzar(o); }
+ if(activo&&!S.busy.sofia&&R()<.25) say('sofia',pick(['contestó en Instagram: "¿Hacen envíos a Córdoba?" → Sí, gratis a todo el país','respondió un WhatsApp: "¿Cuánto tarda?" → 15 a 30 días con seguimiento','contestó: "¿Sirve para gato de pelo largo?" → Sí, para pelo corto y largo']));
+ if(!S.busy.diego&&S.t===22) say('diego',`cerró la caja del día: ganancia acumulada ${ars(S.ventas-S.prov-S.com)}, gastos de tu bolsillo $0`);
+ pintar();
+}
+function elegirProd(){const tot=S.prods.reduce((a,p)=>a+p.w,0);let x=R()*tot;for(const p of S.prods){x-=p.w;if(x<=0)return p;}return S.prods[0];}
+function avanzar(o){
+ if(o.st==='esperando pago'){
+  if(R()<.92){o.st='pago acreditado';const neto=o.tot*(1-COMISION);S.caja+=neto;S.ventas+=o.tot;S.com+=o.tot*COMISION;const p=S.prods.find(x=>x.id===o.p);if(p)p.ult=S.day;
+   say('diego',`confirmó que entró la plata del pedido #${o.id}: ${ars(o.tot)} (comisión ${ars(o.tot*COMISION)})`);}
+  else{o.st='cancelado';say('diego',`el pago del pedido #${o.id} fue RECHAZADO. Avisó a LUCAS: no se le paga nada al proveedor`);}
+ } else if(o.st==='pago acreditado'){
+  if(S.caja>=o.cost){S.caja-=o.cost;S.prov+=o.cost;o.st='pedido al proveedor';o.envio=S.day+1+Math.floor(R()*2);
+   say('lucas',`le pasó el pedido #${o.id} al proveedor y le pagó ${ars(o.cost)} con la plata del cliente`);}
+  else say('lucas',`espera: no hay plata del cliente suficiente para el #${o.id}. No pone un peso propio`);
+ } else if(o.st==='pedido al proveedor'&&S.day>=o.envio&&S.t>=10){
+  o.st='despachado';o.trk='LP'+Math.floor(1e8+R()*9e8)+'CN';say('lucas',`el proveedor despachó el #${o.id}. Tracking ${o.trk}`);
+ } else if(o.st==='despachado'){o.st='tracking enviado';say('sofia',`le mandó a ${o.cli} el seguimiento ${o.trk} por WhatsApp`);}
+}
+function nuevoDia(){
+ // MARTÍN: producto sin ventas en 7 días -> lo cambia por uno de la reserva (gratis)
+ S.prods=S.prods.map(p=>{const ref=p.ult??p.desde;if(S.day-ref>=7&&S.res.length){const n={...S.res.shift(),desde:S.day,ult:null};S.res.push({id:p.id,n:p.n,p:p.p,c:p.c,w:p.w*.5});
+  say('martin',`sacó "${p.n}" (7 días sin ventas) y subió gratis "${n.n}" desde DSers`);return n;}return p;});
+}
+
+// --- Dibujo ---
+function pantalla(a){
+ const ord=S.orders.filter(o=>!o.real), r=[];
+ if(a==='sofia'){r.push('<div class="h">WhatsApp · Instagram</div>');const s=S.log.filter(l=>l.a==='sofia').slice(0,3);s.forEach(l=>r.push(esc(l.txt.slice(0,44))+'…'));if(!s.length)r.push('Sin chats nuevos');}
+ if(a==='martin'){r.push('<div class="h">Shopify · productos</div>');S.prods.forEach(p=>r.push(`${esc(p.n.slice(0,20))} <span class="g">${ars(p.p)}</span>`));}
+ if(a==='lucas'){r.push('<div class="h">Pedidos · proveedor · tracking</div>');ord.slice(0,4).forEach(o=>r.push(`#${o.id} ${esc(o.st)}`));if(!ord.length)r.push('Stock: 0 (dropshipping)');}
+ if(a==='valen'){r.push('<div class="h">TikTok · Reels · $0 en ads</div>');S.videos.slice(0,3).forEach(v=>r.push(`${v.red} ${v.v.toLocaleString('es-AR')} vistas`));if(!S.videos.length)r.push('Filmando primer video…');}
+ if(a==='diego'){r.push('<div class="h">Caja</div>',`Vendí <span class="g">${ars(S.ventas)}</span>`,`Proveedor ${ars(S.prov)}`,`Gané <span class="g">${ars(S.ventas-S.prov-S.com)}</span> · Gasté $0`);}
+ if(a==='jefe'){const pend=reales().filter(o=>o.st==='pago acreditado').length;r.push('<div class="h">Mi tablero</div>',`Ventas: ${ord.filter(o=>o.st!=='cancelado'&&o.st!=='esperando pago').length}`,pend?`<span class="r">${pend} pedido(s) reales para comprar</span>`:'Todo en orden',`Ganancia ${ars(S.ventas-S.prov-S.com)}`);}
+ return r.join('<br>');
+}
+function armarPlano(){
+ const plan=$('#plan');
+ for(const a in AG){const g=AG[a];const b=document.createElement('button');b.className='desk';b.id='d-'+a;b.dataset.a=a;b.style.gridArea=area[a];
+  b.innerHTML=`<div class="tbl"><div class="lamp"></div><div class="mon" id="m-${a}"></div></div><div class="chair"><span class="av" style="background:${g.col}">${g.n[0]}</span></div><div><div class="name">${g.n}</div><div class="role">${g.r}</div></div><div class="bub" id="b-${a}"></div>`;
+  b.addEventListener('click',()=>{S.sel=a;panel();pintar();});plan.appendChild(b);}
+}
+function pintar(){
+ $('#clock').textContent=hh();
+ $('#kV').textContent=ars(S.ventas);$('#kP').textContent=ars(S.prov);$('#kC').textContent=ars(S.com);$('#kG').textContent=ars(S.ventas-S.prov-S.com);
+ for(const a in AG){const d=$('#d-'+a);const w=a==='jefe'?reales().some(o=>o.st==='pago acreditado'):S.busy[a]>0;d.classList.toggle('work',w);d.classList.toggle('sel',S.sel===a);
+  $('#m-'+a).innerHTML=pantalla(a);
+  const txt=a==='jefe'?(w?'Tenés pedidos reales para comprar en AliExpress':'Mirando a todos'):(S.busy[a]>0?`${AG[a].n} ${S.msg[a]}`:`${AG[a].n} en pausa, esperando trabajo`);
+  $('#b-'+a).textContent=txt.length>110?txt.slice(0,107)+'…':txt;}
+ if(Date.now()-lastPanel>2500) panel();
+}
+let lastPanel=0;
+function panel(){
+ lastPanel=Date.now();const a=S.sel,g=AG[a];let h=`<h2>${g.n} · ${g.r}</h2>`;
+ if(a==='jefe') h+=jefe();
+ else{h+=`<ul class="rules">${g.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+  if(a==='lucas'||a==='diego'){h+=`<h3>Pedidos</h3><table><tr><th>#</th><th>Cliente</th><th>Estado</th><th class="n">Cobrado</th></tr>${S.orders.filter(o=>!o.real).slice(0,10).map(o=>`<tr><td>${o.id}</td><td>${esc(o.cli)}</td><td>${esc(o.st)}${o.trk?'<br>'+esc(o.trk):''}</td><td class="n">${ars(o.tot)}</td></tr>`).join('')||'<tr><td colspan="4">Todavía no hay pedidos</td></tr>'}</table>`;}
+  if(a==='diego') h+=`<h3>Cuenta</h3><table><tr><td>Vendí</td><td class="n">${ars(S.ventas)}</td></tr><tr><td>Le pagué al proveedor</td><td class="n">−${ars(S.prov)}</td></tr><tr><td>Comisiones Mercado Pago (10%)</td><td class="n">−${ars(S.com)}</td></tr><tr><td><b>Gané</b></td><td class="n"><b>${ars(S.ventas-S.prov-S.com)}</b></td></tr><tr><td>Gasté de mi bolsillo</td><td class="n"><b>$0</b></td></tr><tr><td>Plata en caja ahora</td><td class="n">${ars(S.caja)}</td></tr></table>`;
+  if(a==='martin') h+=`<h3>Productos en la tienda</h3><table><tr><th>Producto</th><th class="n">Precio</th><th class="n">Ganás</th></tr>${S.prods.map(p=>`<tr><td>${esc(p.n)}<br><span class="sub">última venta: ${p.ult?'día '+p.ult:'ninguna'}</span></td><td class="n">${ars(p.p)}</td><td class="n">${ars(p.p*(1-COMISION)-p.c)}</td></tr>`).join('')}</table><p class="sub">Reserva: ${S.res.map(p=>esc(p.n)).join(', ')}</p>`;
+  if(a==='valen') h+=`<h3>Videos publicados</h3><table><tr><th>Día</th><th>Red</th><th>Idea</th><th class="n">Vistas</th></tr>${S.videos.slice(0,10).map(v=>`<tr><td>${v.d}</td><td>${v.red}</td><td>${esc(v.tr)}</td><td class="n">${v.v.toLocaleString('es-AR')}</td></tr>`).join('')||'<tr><td colspan="4">El primero sale a las 11:00</td></tr>'}</table>`;
+  h+=`<h3>Qué estuvo haciendo</h3><ul class="log">${S.log.filter(l=>l.a===a).slice(0,14).map(l=>`<li><time>${l.t}</time>${esc(l.txt)}</li>`).join('')||'<li>Todavía nada</li>'}</ul>`;}
+ const side=$('#side'),f=document.activeElement;if(side.contains(f)&&f.tagName!=='BUTTON'&&f.type!=='checkbox')return; // no pisar lo que estás escribiendo
+ side.innerHTML=h;atarJefe();
+}
+
+// --- Puesto del JEFE: tareas del día y pedidos REALES (se guardan en tu navegador) ---
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const reales=()=>LS.get('pf_reales',[]);
+const TAREAS=['Filmar 1 TikTok y subirlo también como Reel (10 min, guion en el README)','Contestar WhatsApp e Instagram con las respuestas guardadas (5 min)','Mirar Mercado Pago: ¿entró plata nueva? Cargá la venta acá abajo (2 min)','Por cada venta acreditada: comprarla en AliExpress con la tarjeta prepaga de Mercado Pago (5 min c/u)','Mandar el tracking al cliente cuando aparezca (2 min)','Carritos abandonados: mandar el mensaje con VUELVE10 (3 min)'];
+function jefe(){
+ const hoy=new Date().toLocaleDateString('es-AR');const done=LS.get('pf_tareas_'+hoy,[]);const rs=reales();
+ return `<div class="alert"><b>Shopify:</b> la prueba gratis dura 3 días desde que guardás la tienda en tu cuenta. Anotá ese día. <b>No cargues tarjeta</b>: sin tarjeta no te pueden cobrar. Si se termina, pasá los 3 productos al Plan B gratis del README.</div>
+ <h3>Tus tareas de hoy (menos de 30 min, $0)</h3><div class="chk">${TAREAS.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''}> ${esc(t)}</label>`).join('')}</div>
+ <h3>Cargar una venta REAL</h3><form class="form" id="fr"><select id="rp">${PRODUCTOS.concat(RESERVA).map(p=>`<option value="${p.id}">${esc(p.n)} · ${ars(p.p)}</option>`).join('')}</select><input id="rc" placeholder="Nombre del cliente" required maxlength="40"><button class="btn on">Ya me pagó (lo vi en Mercado Pago)</button></form>
+ <h3>Pedidos reales</h3><table><tr><th>Cliente</th><th>Estado</th><th></th></tr>${rs.map((o,i)=>`<tr><td>${esc(o.cli)}<br><span class="sub">${esc(o.pn)}</span></td><td>${esc(o.st)}${o.trk?'<br>'+esc(o.trk):''}</td><td>${o.st==='pago acreditado'?`<button class="btn" data-comp="${i}">Ya lo compré</button>`:o.st==='pedido al proveedor'?`<button class="btn" data-trk="${i}">Cargar tracking</button>`:''}</td></tr>`).join('')||'<tr><td colspan="3">Ninguno todavía. La simulación de arriba es práctica; acá van las ventas de verdad.</td></tr>'}</table>
+ <div id="trkbox"></div>`;
+}
+function atarJefe(){
+ if(S.sel!=='jefe')return;const hoy=new Date().toLocaleDateString('es-AR');
+ document.querySelectorAll('.chk input').forEach(c=>c.addEventListener('change',()=>{let d=LS.get('pf_tareas_'+hoy,[]);const i=+c.dataset.i;d=c.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);LS.set('pf_tareas_'+hoy,d);}));
+ $('#fr')?.addEventListener('submit',e=>{e.preventDefault();const id=$('#rp').value;const p=PRODUCTOS.concat(RESERVA).find(x=>x.id===id);const cli=$('#rc').value.trim();if(!cli)return;
+  const rs=reales();rs.unshift({cli,p:id,pn:p.n,tot:p.p,cost:p.c,st:'pago acreditado',real:true,h:new Date().toLocaleString('es-AR')});LS.set('pf_reales',rs);say('diego',`confirmó una venta REAL de ${cli}: ahora comprala en AliExpress con esa plata`);lastPanel=0;panel();pintar();});
+ document.querySelectorAll('[data-comp]').forEach(b=>b.addEventListener('click',()=>{const rs=reales();rs[+b.dataset.comp].st='pedido al proveedor';LS.set('pf_reales',rs);say('lucas',`anotó que el jefe ya compró en AliExpress el pedido de ${rs[+b.dataset.comp].cli}`);panel();pintar();}));
+ document.querySelectorAll('[data-trk]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.trk;$('#trkbox').innerHTML=`<form class="form" id="ft"><input id="tk" placeholder="Código de seguimiento" required maxlength="40"><button class="btn on">Guardar y avisar al cliente</button></form>`;
+  $('#ft').addEventListener('submit',e=>{e.preventDefault();const rs=reales();rs[i].st='tracking enviado';rs[i].trk=$('#tk').value.trim();LS.set('pf_reales',rs);say('sofia',`tiene listo el mensaje con el seguimiento ${rs[i].trk} para ${rs[i].cli}`);lastPanel=0;panel();pintar();});$('#tk').focus();}));
+}
+
+// --- Arranque ---
+armarPlano();say('jefe','abrió la oficina');S.busy.jefe=0;
+say('lucas','revisó el depósito: 0 unidades. Dropshipping puro, no se compra nada antes de vender');
+say('valen','está buscando el sonido en tendencia de hoy en TikTok (gratis)');
+panel();pintar();
+let timer;function correr(){clearInterval(timer);if(!S.paused)timer=setInterval(hora,1600/S.speed);document.querySelectorAll('[data-sp]').forEach(b=>b.classList.toggle('on',+b.dataset.sp===S.speed));}
+$('#pause').addEventListener('click',()=>{S.paused=!S.paused;$('#pause').textContent=S.paused?'Seguir':'Pausar';correr();});
+document.querySelectorAll('[data-sp]').forEach(b=>b.addEventListener('click',()=>{S.speed=+b.dataset.sp;correr();}));
+correr();
+}
+</script>
+</body>
+</html>

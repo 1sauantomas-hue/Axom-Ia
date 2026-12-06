@@ -4,6 +4,8 @@ Asistente de WhatsApp con IA + panel para negocios, personalizado por rubro. 100
 
 👉 **Para instalarlo, seguí [INSTALAR.md](INSTALAR.md).** No hace falta saber programar.
 
+🐶 **DROPSHIPPING CON 0 PESOS:** `npm run oficina` → guía en [README_PARA_MI_DUEÑO.md](README_PARA_MI_DUEÑO.md).
+
 🏢 **LA OFICINA:** 7 agentes de IA que hacen crecer una tienda Shopify todo el día, sin horarios. Guía: [OFICINA.md](OFICINA.md).
 
 - **Panel y bot:** Next.js + Tailwind, publicado en Vercel
