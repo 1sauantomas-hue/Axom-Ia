@@ -43,7 +43,7 @@ En la oficina, en tu puesto (**VOS · JEFE**), cargás cada venta real y te va m
 ## Lo que hice por vos
 
 - **Tienda Shopify creada** en Argentina (pesos), con los 3 productos cargados: títulos, descripciones, precio con oferta tachada, costo y "envío gratis". Te pasé en el chat el link para verla y el link para guardarla en tu cuenta. **Guardala hoy**: hasta que la guardes, cualquiera con la dirección la puede ver y editar.
-- **La oficina** (`oficina-dropshipping/index.html`): maqueta isométrica con paredes bajitas, cada agente en su cuartito, con muñequitos y un rombo arriba (verde = libre, amarillo = trabajando, rojo = necesita tu ayuda). Están con SOFÍA, MARTÍN, LUCAS, VALEN, DIEGO y tu puesto de JEFE. Lámpara prendida = está trabajando. Cartel = qué está haciendo. Click en un puesto = ves sus reglas, sus pedidos y todo lo que hizo.
+- **La oficina** (`oficina-dropshipping/index.html`): maqueta isométrica con paredes bajitas. SOFÍA, MARTÍN, LUCAS, VALEN y DIEGO tienen cada uno su cuartito, y vos tu escritorio de JEFE al frente. Rombo arriba de cada uno: verde = libre, amarillo = trabajando, rojo = necesita tu ayuda. La burbuja dice qué está haciendo. Tocás a cualquiera y ves sus reglas, sus pedidos y todo lo que hizo.
 - **Ojo:** los números de arriba de la oficina son una **simulación de práctica** (dice "SIMULACIÓN" en rojo) para que veas cómo se mueve el negocio. Las ventas de verdad las cargás en tu puesto de JEFE.
 
 ---
