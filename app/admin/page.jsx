@@ -52,7 +52,9 @@ export default function Admin() {
         <div className="flex flex-wrap gap-3 mb-8">
           <Link href="/probar" className={`${btnSecundario} flex items-center gap-2`}><IconoProbar size={18} /> Probar el bot</Link>
           <Link href="/demo" className={btnSecundario}>Ver demostración para clientes</Link>
-          <Link href="/oficina" className={btnSecundario}>Oficina</Link>
+          <Link href="/tienda" className={`${btnSecundario} border-emerald-700 text-emerald-200`}>LA OFICINA (tienda)</Link>
+          <Link href="/crm" className={btnSecundario}>CRM 📱</Link>
+          <Link href="/oficina" className={btnSecundario}>Penthouse 3D</Link>
         </div>
 
         {seccion === "clientes" && <Clientes />}
