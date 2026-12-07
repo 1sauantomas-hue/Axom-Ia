@@ -1,9 +1,9 @@
 "use client";
 // Las secciones del panel del dueño: Turnos, Ventas y Mensajes. Todo grande y claro.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { etiquetaTipo } from "@/lib/config";
 import { formatear, filtrar, haceCuanto } from "@/lib/metricas";
-import { getSupabase } from "@/lib/supabase";
+import { getSupabase, apiFetch } from "@/lib/supabase";
 import { IconoCalendario, IconoVentas, IconoMensajes } from "./Iconos";
 
 const ZONA = "America/Argentina/Buenos_Aires";
@@ -129,9 +129,16 @@ export function VistaVentas({ eventos }) {
 }
 
 // ---------- MENSAJES ----------
-export function VistaMensajes({ negocioId }) {
+// enPausa: teléfonos de los chats que esperan la intervención del dueño (el bot está callado ahí)
+export function VistaMensajes({ negocioId, chatInicial, enPausa = new Set() }) {
   const [mensajes, setMensajes] = useState(null);
-  const [abierto, setAbierto] = useState(null);
+  const [abierto, setAbierto] = useState(chatInicial || null);
+  const [texto, setTexto] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState("");
+  const abajo = useRef(null);
+
+  useEffect(() => { if (chatInicial) setAbierto(chatInicial); }, [chatInicial]);
 
   useEffect(() => {
     const sb = getSupabase();
@@ -140,7 +147,7 @@ export function VistaMensajes({ negocioId }) {
       .then(({ data }) => setMensajes(data || []));
     const canal = sb.channel(`mensajes-${negocioId}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "mensajes", filter: `negocio_id=eq.${negocioId}` },
-        (c) => setMensajes((prev) => [c.new, ...(prev || [])]))
+        (c) => setMensajes((prev) => (prev || []).some((m) => m.id === c.new.id) ? prev : [c.new, ...(prev || [])]))
       .subscribe();
     return () => { sb.removeChannel(canal); };
   }, [negocioId]);
@@ -153,35 +160,75 @@ export function VistaMensajes({ negocioId }) {
       c.lista.push(m);
       if (!c.nombre && m.nombre) c.nombre = m.nombre;
     }
-    return [...mapa.values()];
-  }, [mensajes]);
+    // primero los que esperan al dueño
+    return [...mapa.values()].sort((a, b) => (enPausa.has(b.telefono) ? 1 : 0) - (enPausa.has(a.telefono) ? 1 : 0));
+  }, [mensajes, enPausa]);
+
+  useEffect(() => { abajo.current?.scrollIntoView({ block: "end" }); }, [abierto, mensajes]);
+
+  async function responder(e) {
+    e.preventDefault();
+    if (!texto.trim() || enviando) return;
+    setEnviando(true); setError("");
+    const r = await apiFetch("/api/chat", { method: "POST", body: JSON.stringify({ accion: "responder", telefono: abierto, texto, negocioId }) });
+    setEnviando(false);
+    if (!r.ok) return setError(r.error || "No se pudo enviar.");
+    setTexto("");
+  }
+  async function devolver() {
+    setError("");
+    const r = await apiFetch("/api/chat", { method: "POST", body: JSON.stringify({ accion: "devolver", telefono: abierto, negocioId }) });
+    if (!r.ok) setError(r.error || "No se pudo.");
+  }
 
   if (mensajes === null) return <div className="text-lg text-neutral-500">Cargando mensajes…</div>;
   if (!charlas.length) return <Vacio Icono={IconoMensajes} texto="Todavía no hay mensajes. Cuando un cliente escriba a tu WhatsApp, vas a ver la conversación acá." />;
 
   const charla = charlas.find((c) => c.telefono === abierto);
   if (charla) {
+    const pausa = enPausa.has(charla.telefono);
+    const etiqueta = { user: "Cliente", dueno: "Vos", assistant: "Asistente" };
     return (
       <div>
         <button onClick={() => setAbierto(null)} className="mb-4 rounded-xl border border-borde text-neutral-200 text-base px-5 py-3">Volver a mis mensajes</button>
         <div className="rounded-2xl border border-borde bg-superficie p-4">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div>
-              <div className="text-xl text-white">{charla.nombre || "Cliente"}</div>
-              <div className="text-sm text-neutral-500">+{charla.telefono}</div>
-            </div>
-            <BotonWhatsApp telefono={charla.telefono} texto="Responder" />
+          <div className="mb-4">
+            <div className="text-xl text-white">{charla.nombre || "Cliente"}</div>
+            <div className="text-sm text-neutral-500">+{charla.telefono}</div>
           </div>
+          {pausa && (
+            <div className="mb-4 rounded-xl border border-amber-700/60 bg-amber-950/30 px-4 py-3 text-base text-amber-100">
+              <b>Se necesita tu intervención.</b> El asistente está en pausa en este chat: respondé vos desde acá abajo.
+            </div>
+          )}
           <div className="space-y-2">
             {[...charla.lista].reverse().map((m) => (
               <div key={m.id} className={`flex ${m.rol === "user" ? "justify-start" : "justify-end"}`}>
-                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-base whitespace-pre-wrap break-words ${m.rol === "user" ? "bg-black border border-borde text-neutral-200" : "bg-marino-700 text-white"}`}>
+                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-base whitespace-pre-wrap break-words ${
+                  m.rol === "user" ? "bg-black border border-borde text-neutral-200" : m.rol === "dueno" ? "bg-emerald-900/70 text-white" : "bg-marino-700 text-white"}`}>
                   {m.texto}
-                  <div className="text-[11px] opacity-60 mt-1 text-right">{m.rol === "user" ? "Cliente" : "Asistente"} · {hora(m.created_at)}</div>
+                  <div className="text-[11px] opacity-60 mt-1 text-right">{etiqueta[m.rol] || "Asistente"} · {hora(m.created_at)}</div>
                 </div>
               </div>
             ))}
+            <div ref={abajo} />
           </div>
+          <form onSubmit={responder} className="mt-4 border-t border-borde pt-4 space-y-3">
+            <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={2} placeholder="Escribí tu respuesta al cliente…"
+              className="w-full rounded-xl bg-black border border-borde px-4 py-3 text-base text-white placeholder:text-neutral-600 focus:outline-none focus:border-marino-500" />
+            {error && <div className="text-sm text-red-300">{error}</div>}
+            <div className="flex flex-col sm:flex-row gap-2">
+              <button disabled={enviando || !texto.trim()} className="flex-1 rounded-xl bg-marino-700 hover:bg-marino-600 disabled:opacity-50 text-white text-base font-medium px-5 py-3">
+                {enviando ? "Enviando…" : "Enviar por WhatsApp"}
+              </button>
+              {pausa && (
+                <button type="button" onClick={devolver} className="rounded-xl border border-borde hover:border-marino-500 text-neutral-200 text-base px-5 py-3">
+                  Listo, que siga el bot
+                </button>
+              )}
+            </div>
+            <p className="text-xs text-neutral-500">El cliente lo recibe desde el número del negocio, en la misma conversación.</p>
+          </form>
         </div>
       </div>
     );
@@ -201,7 +248,8 @@ export function VistaMensajes({ negocioId }) {
                 <span className="text-lg text-white truncate">{c.nombre || `+${c.telefono}`}</span>
                 <span className="text-sm text-neutral-500 shrink-0">{haceCuanto(c.ultimo.created_at)}</span>
               </div>
-              <div className="text-base text-neutral-400 truncate">{c.ultimo.rol === "assistant" ? "Asistente: " : ""}{c.ultimo.texto}</div>
+              {enPausa.has(c.telefono) && <div className="text-xs uppercase tracking-wide text-amber-300">Necesita tu intervención</div>}
+              <div className="text-base text-neutral-400 truncate">{{ assistant: "Asistente: ", dueno: "Vos: " }[c.ultimo.rol] || ""}{c.ultimo.texto}</div>
             </div>
           </button>
         ))}

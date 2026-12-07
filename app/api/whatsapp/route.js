@@ -4,6 +4,8 @@ import crypto from "crypto";
 import { procesarMensaje } from "@/lib/bot/cerebro";
 import { enviar, enviarBotonLink, marcarLeido } from "@/lib/bot/whatsapp";
 import { nichoDelNegocio } from "@/lib/negocioDatos";
+import { avisarNegocio } from "@/lib/push";
+import { chatEnPausa } from "@/lib/bot/intervencion";
 import { getAjustes } from "@/lib/ajustes";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { urlBase } from "@/lib/urls";
@@ -103,8 +105,25 @@ async function atender({ msg, phoneId, nombre, base }) {
   if (!esNuevo) return; // mensaje repetido, ya se respondió
 
   marcarLeido(phoneId, msg.id).catch(() => {});
+  const quien = nombre || `+${telefono}`;
+  const urlChat = `/panel?negocio=${negocio.id}&chat=${telefono}`;
+
+  // Este chat está esperando al dueño: el bot no responde, solo le recuerda al dueño
+  if (await chatEnPausa(negocio.id, telefono)) {
+    await avisarNegocio(negocio.id, { titulo: "Se necesita tu intervención", texto: `${quien}: "${textoGuardado.slice(0, 120)}"`, url: urlChat, tag: `chat-${telefono}` }).catch(() => {});
+    return;
+  }
+
   const r = await procesarMensaje({ nicho, negocio, nombreCliente: nombre, texto, botonId, historial });
+  await guardarEventos({ eventos: r.eventos, negocio, nicho, telefono });
+
+  if (r.silencio) {
+    // El bot no le dice nada al cliente: avisa al dueño para que intervenga desde el CRM
+    const motivo = r.eventos[0]?.tipo === "precio_a_confirmar" ? "Pregunta por un precio que no está cargado" : "Hace falta que respondas vos";
+    await avisarNegocio(negocio.id, { titulo: "Se necesita tu intervención en el chat", texto: `${quien} · ${motivo}: "${textoGuardado.slice(0, 100)}"`, url: urlChat, tag: `chat-${telefono}` }).catch((e) => console.error("Aviso push:", e.message));
+    return;
+  }
+
   await enviar(phoneId, telefono, r.respuesta, r.botones);
   await guardarRespuesta({ negocioId: negocio.id, telefono, texto: r.respuesta });
-  await guardarEventos({ eventos: r.eventos, negocio, nicho, telefono });
 }

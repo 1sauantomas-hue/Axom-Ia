@@ -40,7 +40,7 @@ export default function Probar() {
 
   async function mandar({ msg, botonId, tituloBoton }) {
     if (pensando || (!msg && !botonId)) return;
-    const historial = chat.map((m) => ({ rol: m.rol, texto: m.texto }));
+    const historial = chat.filter((m) => m.rol !== "sistema").map((m) => ({ rol: m.rol, texto: m.texto }));
     setChat((c) => [...c, { rol: "user", texto: msg || tituloBoton }]);
     setTexto("");
     setPensando(true);
@@ -53,7 +53,9 @@ export default function Probar() {
       else if (!r.groqConfigurado) setAviso("Te falta la clave de la IA (Groq). Cargala en Administración → Ajustes.");
       else if (r.error) setAviso(`Error de la IA: ${r.error}`);
       else setAviso("");
-      setChat((c) => [...c, { rol: "assistant", texto: r.respuesta, botones: r.botones || [], eventos: r.eventos || [] }]);
+      setChat((c) => [...c, r.silencio
+        ? { rol: "sistema", texto: "El bot no responde en este chat: le llega al dueño el aviso “Se necesita tu intervención” en su CRM.", eventos: r.eventos || [] }
+        : { rol: "assistant", texto: r.respuesta, botones: r.botones || [], eventos: r.eventos || [] }]);
     } catch {
       setAviso("No hay conexión. Revisá tu internet e intentá de nuevo.");
     }
@@ -109,9 +111,9 @@ export default function Probar() {
               </div>
             )}
             {chat.map((m, i) => (
-              <div key={i} className={`flex flex-col ${m.rol === "user" ? "items-end" : "items-start"}`}>
+              <div key={i} className={`flex flex-col ${m.rol === "user" ? "items-end" : m.rol === "sistema" ? "items-center" : "items-start"}`}>
                 <div className={`max-w-[85%] sm:max-w-[70%] rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap break-words ${
-                  m.rol === "user" ? "bg-[var(--primario)] text-white rounded-br-sm" : "bg-black border border-borde text-neutral-200 rounded-bl-sm"}`}>
+                  m.rol === "user" ? "bg-[var(--primario)] text-white rounded-br-sm" : m.rol === "sistema" ? "bg-amber-950/40 border border-amber-700/50 text-amber-100 text-xs italic" : "bg-black border border-borde text-neutral-200 rounded-bl-sm"}`}>
                   {m.texto}
                 </div>
                 {m.botones?.map((b) => (

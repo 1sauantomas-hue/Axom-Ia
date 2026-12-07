@@ -10,7 +10,7 @@ import { calcularKpi, datosGrafico, actividadReciente } from "@/lib/metricas";
 
 export const TIPOS_PENDIENTES = ["humano", "precio_a_confirmar"];
 
-export default function PanelNicho({ nichoId, eventos, nuevoId }) {
+export default function PanelNicho({ nichoId, eventos, nuevoId, onAbrirChat }) {
   const panel = getPanel(nichoId);
   const kpis = useMemo(() => panel.kpis.map((k) => ({ ...k, ...calcularKpi(k, eventos) })), [panel, eventos]);
   const grafico = useMemo(() => datosGrafico(panel.grafico, eventos), [panel, eventos]);
@@ -21,7 +21,7 @@ export default function PanelNicho({ nichoId, eventos, nuevoId }) {
 
   return (
     <>
-      <Atencion items={pendientes} />
+      <Atencion items={pendientes} onAbrirChat={onAbrirChat} />
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         {kpis.map((k, i) => <KpiCard key={i} {...k} />)}
       </section>
