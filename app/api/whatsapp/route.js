@@ -7,7 +7,6 @@ import { nichoDelNegocio } from "@/lib/negocioDatos";
 import { getAjustes } from "@/lib/ajustes";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { urlBase } from "@/lib/urls";
-import { atenderMensajeTienda } from "@/lib/tienda/chat";
 import {
   obtenerNegocio, guardarMensajeEntrante, guardarRespuesta, leerHistorial, guardarEventos,
   buscarDuenoPorTelefono, linkCambiarClave, marcarWebhookRecibido,
@@ -57,13 +56,7 @@ export async function POST(req) {
       if (v.messages?.length) await marcarWebhookRecibido().catch(() => {});
       for (const msg of v.messages || []) {
         try {
-          const nombre = v.contacts?.find((c) => c.wa_id === msg.from)?.profile?.name;
-          // Número de LA OFICINA (tienda): lo atienden el Vendedor de chat y Atención
-          if (ajustes.tienda_whatsapp_phone_id && phoneId === ajustes.tienda_whatsapp_phone_id) {
-            await atenderMensajeTienda({ phoneId, msg, nombre });
-            continue;
-          }
-          await atender({ msg, phoneId, base, nombre });
+          await atender({ msg, phoneId, base, nombre: v.contacts?.find((c) => c.wa_id === msg.from)?.profile?.name });
         } catch (e) {
           console.error("Error atendiendo mensaje:", e);
         }

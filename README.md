@@ -4,8 +4,6 @@ Asistente de WhatsApp con IA + panel para negocios, personalizado por rubro. 100
 
 👉 **Para instalarlo, seguí [INSTALAR.md](INSTALAR.md).** No hace falta saber programar.
 
-🏢 **LA OFICINA:** 7 agentes de IA que hacen crecer una tienda Shopify todo el día, sin horarios. Guía: [OFICINA.md](OFICINA.md).
-
 - **Panel y bot:** Next.js + Tailwind, publicado en Vercel
 - **Base de datos y usuarios:** Supabase (se conecta sola desde Vercel)
 - **WhatsApp:** WhatsApp Cloud API oficial de Meta
@@ -16,8 +14,6 @@ Asistente de WhatsApp con IA + panel para negocios, personalizado por rubro. 100
 |---|---|---|
 | `/instalar` | Vos | Instalación guiada y "Probar que todo funciona" |
 | `/admin` | Vos | Clientes, ajustes (claves) y estado del sistema |
-| `/tienda` | Vos (PC) | LA OFICINA: panel en vivo, agentes, productos, contenido, clientes y plata |
-| `/crm` | Vos (celular) | CRM que se actualiza solo: ventas, clientes nuevos, carritos recuperados |
 | `/probar` | Vos | Chatear con el bot sin WhatsApp |
 | `/demo` | Vos, para mostrar | Panel de ejemplo con datos ficticios |
 | `/entrar` | Dueño del negocio | Ingresar con email y contraseña |

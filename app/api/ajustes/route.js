@@ -6,7 +6,7 @@ import crypto from "crypto";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECRETAS = ["groq_api_key", "whatsapp_token", "whatsapp_app_secret", "shopify_client_secret", "notion_token"];
+const SECRETAS = ["groq_api_key", "whatsapp_token", "whatsapp_app_secret"];
 const tapar = (v) => (v ? `••••••••${v.slice(-4)}` : "");
 
 export async function GET(req) {
