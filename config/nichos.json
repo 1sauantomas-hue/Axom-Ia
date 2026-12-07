@@ -56,7 +56,22 @@
       "Esta semana el corte + barba tiene 10% OFF pagando en efectivo 💈",
       "Traé a un amigo y los dos tienen $2.000 de descuento.",
       "¿Querés que te reserve el mismo horario todas las semanas?"
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "shop",
+          "hairdresser"
+        ]
+      ],
+      "nombre_contiene": [
+        "barb"
+      ],
+      "o_etiqueta": [
+        "hairdresser",
+        "barber"
+      ]
+    }
   },
   "peluqueria": {
     "nombre": "Peluquería",
@@ -118,7 +133,15 @@
       "Si hacés color + corte en el mismo turno te regalamos la hidratación 💆‍♀️",
       "Tenemos turnos libres esta semana por la mañana con 15% OFF.",
       "¿Querés que te avisemos cuando te toque retocar el color?"
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "shop",
+          "hairdresser"
+        ]
+      ]
+    }
   },
   "gimnasio": {
     "nombre": "Gimnasio",
@@ -184,7 +207,19 @@
       "Tu primera clase de prueba es GRATIS 🎉",
       "Pagando 3 meses juntos tenés 20% OFF en el pase libre.",
       "Si venís con un amigo, la matrícula es gratis para los dos."
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "leisure",
+          "fitness_centre"
+        ],
+        [
+          "leisure",
+          "sports_centre"
+        ]
+      ]
+    }
   },
   "restaurante": {
     "nombre": "Restaurante",
@@ -262,7 +297,19 @@
       "Hoy la hamburguesa completa viene con bebida de regalo 🍔🥤",
       "Los martes 2x1 en pizzas para retirar.",
       "¿Le sumamos un postre? El flan casero sale $4.000."
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "amenity",
+          "restaurant"
+        ],
+        [
+          "amenity",
+          "fast_food"
+        ]
+      ]
+    }
   },
   "inmobiliaria": {
     "nombre": "Inmobiliaria",
@@ -332,7 +379,15 @@
       "Esta propiedad tiene varias consultas esta semana, te recomiendo visitarla pronto 🔑",
       "Si querés, te mando propiedades parecidas en la misma zona.",
       "Tasamos tu propiedad sin cargo si estás pensando en vender."
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "office",
+          "estate_agent"
+        ]
+      ]
+    }
   },
   "estetica": {
     "nombre": "Centro de Estética",
@@ -395,6 +450,14 @@
       "Pack 3 sesiones de limpieza facial con 20% OFF ✨",
       "Primera sesión de láser con 30% de descuento.",
       "¿Querés sumar un lifting de pestañas en el mismo turno? Te hacemos precio."
-    ]
+    ],
+    "mapa": {
+      "etiquetas": [
+        [
+          "shop",
+          "beauty"
+        ]
+      ]
+    }
   }
 }

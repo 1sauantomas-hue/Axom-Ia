@@ -5,7 +5,8 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import Chequeo, { Copiar } from "@/components/Chequeo";
 import { Campo, Aviso, Cargando } from "@/components/ui";
-import { IconoClientes, IconoAjustes, IconoCheck, IconoProbar, IconoSalir, IconoMas, IconoEnviar } from "@/components/Iconos";
+import { IconoClientes, IconoAjustes, IconoCheck, IconoProbar, IconoSalir, IconoMas, IconoEnviar, IconoVentas } from "@/components/Iconos";
+import Ventas from "@/components/Ventas";
 import { useSesion } from "@/components/useSesion";
 import { apiFetch } from "@/lib/supabase";
 import { listaDeNichos, getNicho } from "@/lib/config";
@@ -20,13 +21,14 @@ export default function Admin() {
 
   useEffect(() => {
     const s = new URLSearchParams(location.search).get("seccion");
-    if (["clientes", "ajustes", "estado"].includes(s)) setSeccion(s);
+    if (["clientes", "ventas", "ajustes", "estado"].includes(s)) setSeccion(s);
   }, []);
 
   if (cargando) return <Cargando />;
 
   const secciones = [
     ["clientes", IconoClientes, "Mis clientes"],
+    ["ventas", IconoVentas, "Ventas"],
     ["ajustes", IconoAjustes, "Ajustes"],
     ["estado", IconoCheck, "Estado del sistema"],
   ];
@@ -41,7 +43,7 @@ export default function Admin() {
       </header>
 
       <div className="max-w-5xl mx-auto px-4 pt-6">
-        <nav className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+        <nav className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
           {secciones.map(([id, Icono, texto]) => (
             <button key={id} onClick={() => setSeccion(id)}
               className={`flex items-center justify-center gap-2.5 rounded-xl px-4 py-4 text-base font-medium border transition-colors ${seccion === id ? "bg-marino-700 border-marino-600 text-white" : "border-borde bg-superficie text-neutral-300 hover:border-marino-600"}`}>
@@ -56,6 +58,7 @@ export default function Admin() {
         </div>
 
         {seccion === "clientes" && <Clientes />}
+        {seccion === "ventas" && <Ventas />}
         {seccion === "ajustes" && <Ajustes />}
         {seccion === "estado" && (
           <>
